@@ -10,3 +10,6 @@
         * [BIER metadata](#BIER-metadata)
         * [Port metadata](#Port-metadata)
         * [Metadata naming](#Metadata-naming)
+    * [Pipeline] (#Pipeline)
+        * [Packet parser] (#Packet-parser)
+      
