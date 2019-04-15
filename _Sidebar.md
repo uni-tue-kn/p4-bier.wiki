@@ -1,5 +1,5 @@
 * [P4 Implementation]()
-    * [Structure](#Structure)
+    * [Structure](Structure)
     * [Header definitions](#Header-definition)
         * [Ethernet](#Ethernet)
         * [IPv4](#IPv4)
