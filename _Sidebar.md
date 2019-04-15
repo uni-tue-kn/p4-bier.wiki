@@ -12,4 +12,5 @@
         * [Metadata naming](#Metadata-naming)
     * [Pipeline](#Pipeline)
         * [Packet parser](#Packet-parser)
+        * [Checksum](#Checksum)
       
