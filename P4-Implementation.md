@@ -152,3 +152,16 @@ struct port_metadata_t {
 ```
 
 The port information is stored in `meta.ports.status` as bitstring as described before. The `mdValid` flag is used like in the `bier` case.
+
+### Metadata naming
+
+The metadata can be accesses with the following names
+
+```
+struct metadata {
+    bier_metadata_t bier_md;
+    port_metadata_t ports;
+    intrinsic_metadata_t intrinsic_metadata;
+}
+```
+where `bier_md` is the bier speific metadata, `ports` the port related metadata and `intrinsic_metadata` used for internal usage, i.e. recirculation and resubmitting.
