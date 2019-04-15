@@ -80,7 +80,7 @@ table ipv4_mc {
 
 A table entry is matched against `hdr.ipv4.dstAddr` using an exact match. If a match occurs, the corresponding native mutlticast group of the v1switch is set.
 
-````
+```
 action set_mc_grp(bit<16> grp) {
         standard_metadata.mcast_grp = grp;
 }
