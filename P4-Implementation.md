@@ -165,3 +165,105 @@ struct metadata {
 }
 ```
 where `bier_md` is the bier speific metadata, `ports` the port related metadata and `intrinsic_metadata` used for internal usage, i.e. recirculation and resubmitting.
+
+## Pipeline
+
+The standard `V1Switch` pipeline contains the packet parser, a checksum verification, the ingress and egress flow, a checksum creation and a deparser.
+
+```
+V1Switch(
+	packetParser(),
+	verifyChecksum(),
+	ingress(),
+	egress(),
+	createChecksum(),
+	deparser()
+	) main;
+
+```
+### Packet parser
+
+The packet parser is the first step of the `V1Switch` pipeline, defined in `src/components/parser.p4`. It starts with the `start state` and extracts the headers of the packet according to the given transitions.
+
+```
+state start {
+    transition parse_ethernet;
+}
+```
+
+#### Ethernet
+
+The first step is always the `parse_ethernet` state. The ethernet header gets extracted and according to the `etherType` other headers get parsed.
+
+```
+tate parse_ethernet {
+    packet.extract(hdr.ethernet);
+    transition select(hdr.ethernet.etherType) {
+        TYPE_IPV4 :         parse_ipv4;
+        TYPE_BIER :         parse_bier;
+        TYPE_TOP_DISCOVER:  parse_topology_discover;
+        default :           accept;
+    }
+}
+```
+
+Based on the protocol numbers, defined in `src/components/headers.p4`, either `IPv4`, `BIER` or `Topology` gets parsed.
+
+#### BIER
+
+The `parse_bier` routine extracts the outer bier header and, according to the protocol field, the inner ipv4 header.
+
+```
+state parse_bier {
+    packet.extract(hdr.bier.next);
+    transition select(hdr.bier.Proto) {
+        TYPE_IPV4: parse_ipv4_inner;
+        default: accept;
+    }
+}
+```
+
+#### IPv4
+
+The `parse_ipv4` and `parse_ipv4_inner` routines extract the outer and inner ipv4 header.
+
+```
+state parse_ipv4 {
+    packet.extract(hdr.ipv4);
+    transition select(hdr.ipv4.protocol) {
+        TYPE_IP_BIER: parse_bier;
+        TYPE_IP_IGMP: parse_igmp;
+        default: accept;
+    }
+}
+```
+
+Based on the protocol field the bier header or the igmp header gets parsed.
+
+```
+state parse_ipv4_inner {
+    packet.extract(hdr.ipv4_inner);
+    transition accept;
+}
+```
+
+#### Topology and IGMP
+
+The `parse_topology_discover` and `parse_igmp` routines extract the topology header and igmp header.
+
+```
+state parse_topology_discover {
+    packet.extract(hdr.topology);
+    transition accept;
+}
+```
+```
+state parse_igmp {
+    packet.extract(hdr.igmp);
+    transition accept;
+}
+```
+
+### Checksum
+
+The checksum control unit, defined in `src/components/checksum.p4` defines the `verifyChecksum` control and the `createChecksum` control needed for the `V1Switch`.
