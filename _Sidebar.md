@@ -18,6 +18,6 @@
         * [Deparser](#Deparser)
     * [Control blocks](Control-blocks)
         * [Port control block](Port-control-block)
-        * [IPv4 control block](Control-blocks#IPv4-control-block)
+        * [IPv4 control block](IPv4-control-block)
 
       
