@@ -1,6 +1,6 @@
 The BIER control unit, defined in `src/components/controls/Bier.p4`, handles all (plain) bier packets.
 
-## BIER Apply
+## BIER apply
 
 The entry point is the apply block of the control unit:
 
