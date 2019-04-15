@@ -7,7 +7,7 @@ The implementation is structured as follows.
 The `utils` directory contains the build scripts based on [p4lang/tutorials](https://github.com/p4lang/tutorials) for automatic topology generation and switch setup, which is slightly adjusted.
 
 The `src/components` directory contains all the P4 code, including the standard pipeline files for the V1Switch.
-The subdirectory `controls` contains the specialized control units, e.g. Bier, Ipv4, Mac and so on.
+The subdirectory `controls` contains the specialized control blocks, e.g. Bier, Ipv4, Mac and so on.
 
 The `examples` folder contains example toplogies.
 
@@ -266,11 +266,11 @@ state parse_igmp {
 
 ### Checksum
 
-The checksum control unit, defined in `src/components/checksum.p4` defines the `verifyChecksum` control and the `createChecksum` control needed for the `V1Switch`.
+The checksum control block, defined in `src/components/checksum.p4` defines the `verifyChecksum` control and the `createChecksum` control needed for the `V1Switch`.
 
 ### Ingress
 
-The ingress control flow, defined in `src/components/ingress.p4`, is the entry point for the user defined control units, e.g. BIER and IPv4.
+The ingress control flow, defined in `src/components/ingress.p4`, is the entry point for the user defined control blocks, e.g. BIER and IPv4.
 
 ```
 control ingress(inout headers hdr,
@@ -278,9 +278,9 @@ control ingress(inout headers hdr,
 				inout standard_metadata_t standard_metadata) {
 
     Port() port_c;
-    Bier() bier_c; // bier control unit
-    IPv4() ipv4_c; // ipv4 control unit
-    TopologyDiscovery() topology_c; // topology control unit
+    Bier() bier_c; // bier control block
+    IPv4() ipv4_c; // ipv4 control block
+    TopologyDiscovery() topology_c; // topology control block
 
     apply {
         port_c.apply(hdr, meta, standard_metadata); // apply port status table, init port meta data
@@ -301,7 +301,7 @@ control ingress(inout headers hdr,
 
 At the beginning the port control block is applied. This control block initializes the port metadata information which is used later to distinguish a normal entry from a backup entry.
 
-The ingress control flow applies, depending on the `etherType`, the BIER control unit, the IPv4 control unit or the Topology control unit.
+The ingress control flow applies, depending on the `etherType`, the BIER control block, the IPv4 control block or the Topology control block.
 
 ### Egress
 
@@ -327,7 +327,7 @@ control egress(inout headers hdr,
 
 ```
 
-If a cloned packet enters the egress flow, the corresponding control unit gets applied (bier). Afterwards the mac control unit gets applied, which changes the layer 2 addresses.
+If a cloned packet enters the egress flow, the corresponding control block gets applied (bier). Afterwards the mac control block gets applied, which changes the layer 2 addresses.
 
 ### Deparser
 
@@ -348,3 +348,5 @@ control deparser(packet_out packet, in headers hdr) {
 ```
 
 For a newly encapsulated BIER packet, the outer ipv4 header `hdr.ipv4` is not valid and thus the outgoing packet does not have an outer ipv4 header.
+
+## Control blocks
