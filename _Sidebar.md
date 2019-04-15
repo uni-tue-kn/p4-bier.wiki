@@ -16,5 +16,6 @@
         * [Ingress](#Ingress)
         * [Egress](#Egress)
         * [Deparser](#Deparser)
+    * [Control blocks](#Control-blocks)
 
       
