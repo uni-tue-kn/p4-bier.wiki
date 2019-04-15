@@ -328,3 +328,23 @@ control egress(inout headers hdr,
 ```
 
 If a cloned packet enters the egress flow, the corresponding control unit gets applied (bier). Afterwards the mac control unit gets applied, which changes the layer 2 addresses.
+
+### Deparser
+
+The last step in the pipeline is the so called `Deparser`. The `Deparser` adds the corresponding headers on the outgoing packets. Only valid headers are emitted.
+
+```
+control deparser(packet_out packet, in headers hdr) {
+    apply {
+        packet.emit(hdr.ethernet);
+        packet.emit(hdr.topology);
+        packet.emit(hdr.ipv4);
+        packet.emit(hdr.igmp);
+        packet.emit(hdr.bier);
+        packet.emit(hdr.ipv4_inner);
+    }
+}
+
+```
+
+For a newly encapsulated BIER packet, the outer ipv4 header `hdr.ipv4` is not valid and thus the outgoing packet does not have an outer ipv4 header.
