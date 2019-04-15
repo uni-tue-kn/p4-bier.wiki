@@ -1,8 +1,8 @@
-The IPv4 control unit, defined in `src/components/controls/Ipv4.p4`, handles all IPv4 packets.
+The IPv4 control block, defined in `src/components/controls/Ipv4.p4`, handles all IPv4 packets.
 
 ## IPv4 Apply
 
-The entry point is the apply block of the control unit:
+The entry point is the apply block of the control block:
 
 ```
 apply {
