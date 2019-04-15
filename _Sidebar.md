@@ -15,7 +15,7 @@
         * [Checksum](Pipeline#Checksum)
         * [Ingress](Pipeline#Ingress)
         * [Egress](Pipeline#Egress)
-        * [Deparser](#Deparser)
+        * [Deparser](Pipeline#Deparser)
     * [Control blocks](Control-blocks)
         * [Port control block](Port-control-block)
         * [IPv4 control block](IPv4-control-block)
