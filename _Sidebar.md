@@ -17,7 +17,7 @@
         * [Egress](Pipeline#Egress)
         * [Deparser](#Deparser)
     * [Control blocks](Control-blocks)
-        * [Port control block](Port-control-blocks)
+        * [Port control block](Port-control-block)
         * [IPv4 control block](Control-blocks#IPv4-control-block)
 
       
