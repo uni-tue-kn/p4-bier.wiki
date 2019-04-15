@@ -9,3 +9,4 @@
     * [Metadata](#Metadata)
         * [BIER metadata](#BIER-metadata)
         * [Port metadata](#Port-metadata)
+        * [Metadata naming](#Metadata-naming)
