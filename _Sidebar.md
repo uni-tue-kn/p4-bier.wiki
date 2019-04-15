@@ -16,7 +16,7 @@
         * [Ingress](Pipeline#Ingress)
         * [Egress](Pipeline#Egress)
         * [Deparser](#Deparser)
-    * [Control blocks](#Control-blocks)
-        * [Port control block](#Port-control-block)
+    * [Control blocks](Control-blocks)
+        * [Port control block](Control-blocks#Port-control-block)
 
       
