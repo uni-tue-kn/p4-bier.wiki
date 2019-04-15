@@ -17,5 +17,6 @@
         * [Egress](#Egress)
         * [Deparser](#Deparser)
     * [Control blocks](#Control-blocks)
+        * [Port control block](#Port-control-block)
 
       
