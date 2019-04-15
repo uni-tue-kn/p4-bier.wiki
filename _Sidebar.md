@@ -1,1 +1,1 @@
-* Structure
+* [Structure](#Structure)
