@@ -267,3 +267,64 @@ state parse_igmp {
 ### Checksum
 
 The checksum control unit, defined in `src/components/checksum.p4` defines the `verifyChecksum` control and the `createChecksum` control needed for the `V1Switch`.
+
+### Ingress
+
+The ingress control flow, defined in `src/components/ingress.p4`, is the entry point for the user defined control units, e.g. BIER and IPv4.
+
+```
+control ingress(inout headers hdr,
+				inout metadata meta,
+				inout standard_metadata_t standard_metadata) {
+
+    Port() port_c;
+    Bier() bier_c; // bier control unit
+    IPv4() ipv4_c; // ipv4 control unit
+    TopologyDiscovery() topology_c; // topology control unit
+
+    apply {
+        port_c.apply(hdr, meta, standard_metadata); // apply port status table, init port meta data
+
+        if (hdr.ethernet.etherType == TYPE_BIER) { // its a bier packet
+            bier_c.apply(hdr, meta, standard_metadata); // apply bier control
+        }
+        else if(hdr.ethernet.etherType == TYPE_IPV4) { // its a ipv4 packet
+            ipv4_c.apply(hdr, meta, standard_metadata);  // apply ipv4 control
+        }
+        else if(hdr.ethernet.etherType == TYPE_TOP_DISCOVER) { // its a topology discovery packet
+            topology_c.apply(hdr, meta, standard_metadata);
+        }
+    }
+}
+
+```
+
+At the beginning the port control block is applied. This control block initializes the port metadata information which is used later to distinguish a normal entry from a backup entry.
+
+The ingress control flow applies, depending on the `etherType`, the BIER control unit, the IPv4 control unit or the Topology control unit.
+
+### Egress
+
+The egress control flow, defined in `src/components/egress.p4`, mainly handles cloned packets.
+
+```
+control egress(inout headers hdr,
+			   inout metadata meta,
+			   inout standard_metadata_t standard_metadata) {
+
+	Bier() bier_c;
+	Mac() mac_c;
+
+	apply {
+
+	    if ((hdr.ethernet.etherType == TYPE_BIER) && standard_metadata.instance_type == PKT_INSTANCE_TYPE_INGRESS_CLONE) { // its a cloned bier packet
+			bier_c.apply(hdr, meta, standard_metadata); // apply bier control for cloned packets
+		}
+
+		mac_c.apply(hdr, meta, standard_metadata); // set layer 2 addresses if rules are set
+	}
+}
+
+```
+
+If a cloned packet enters the egress flow, the corresponding control unit gets applied (bier). Afterwards the mac control unit gets applied, which changes the layer 2 addresses.
