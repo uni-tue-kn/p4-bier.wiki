@@ -6,3 +6,6 @@
         * [Topology-Discover](#Topology-Discover)
         * [IGMP](#IGMP)
         * [Header naming](#Header-naming)
+    * [Metadata](#Metadata)
+        * [BIER metadata](#BIER-metadata)
+        * [Port metadata[(#Port-metadata)
