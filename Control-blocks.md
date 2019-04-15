@@ -147,7 +147,7 @@ table encap_ipv4 {
 
 The table matches on the IPv4 destination address and applies the `add_bier` action.
 
-````
+```
 action add_bier(bierBitmask bs) {
         hdr.bier.setValid(); // activate bier header
         hdr.bier.Proto = hdr.ethernet.etherType;
