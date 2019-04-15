@@ -1,1 +1,0 @@
-This wiki contains the documentation of the p4 based implementation of BIER(-FRR) as well as the control plane implemented in python.
